@@ -1,0 +1,30 @@
+roll,name,dob,gender,address,department,year,marks,phone,father,mother,guardian,admission,email
+001,Akshaya .A, 12-05-06, Female, Cuddalore,DATA, 2,78.0, 9876543101, Kannan K, Meena K, Ravi M, 15-08-23,akshaya@smce.edu
+002, Akashaya R, 03-11-05, Female, Pondicherry,OTHER, 3,82.0, 9876543202, Rajesh R, Priya R, Mani R, 10-07-22, akashaya.r@smce.edu
+004, Bishma S, 15-09-05, Female, Tirunelveli,OTHER, 3,85.0, 9876543404, Suresh S, Thomas S, Divya S, 12-06-22, bishma.s@smce.edu
+005, Shivani M, 06-07-06, Female, Salem,OTHER, 2,69.0, 9876543505, Mohan M, Meera M, Jaya M, 20-08-23, shivani.m@smce.edu
+006, Jenisha T, 22-12-05, Female, Coimbatore,OTHER, 3,90.0, 9876543606, Thilak T, Anitha T, Arun T, 05-07-22, jenisha.t@smce.edu
+007, Jehma L, 09-04-07, Female, Karaikal,OTHER, 1,76.0, 9876543707, Lawrence L, Sudha L, Deepa L, 01-09-24, jehma.l@smce.edu
+008, Ancy A, 30-08-06, Female, Trichy,OTHER, 2,88.0, 9876543808, Aruldhas A, Mary A, Joseph A, 15-08-23, ancy.a@smce.edu
+009, Manish K, 05-03-06, Male, Erode,OTHER, 2,71.0, 9876543909, Karthik K, Sunita K, Ram K, 12-08-23, manish.k@smce.edu
+010, Priya V, 17-01-06, Female, Vellore,OTHER, 2,79.0, 9876544010, Vijay V, Ramesh V, Geetha V, 08-09-23, priya.v@smce.edu
+011, Rohit B, 29-06-05, Male, Tirupur,OTHER, 3,66.0, 9876544111, Balaji B, Geeta B, Kavin B, 10-07-22, rohit.b@smce.edu
+012, Sneha N, 14-10-06, Female, Chennai,OTHER, 2,84.0, 9876544212, Naveen N, Shoba N, Raji N, 15-08-23, sneha.n@smce.edu
+013, Vikram D, 02-05-05, Male, Chennai,OTHER, 3,73.0, 9876544313, Dinesh D, Anita D, Saran D, 01-08-22, vikram.d@smce.edu
+014, Deepa R, 20-11-06, Female, Kanyakumari,OTHER, 2,80.0, 9876544414, Ramesh R, Sunil R, Devi R, 20-08-23, deepa.r@smce.edu
+015, Nithin S, 11-09-05, Male, Rameswaram,OTHER, 3,67.0, 9876544515, Selvam S, Latha S, Renu S, 05-07-22, nithin.s@smce.edu
+016, Keerthi S, 09-05-06, Female, Madurai,OTHER, 2,83.0, 9876544616, Selvaraj S, Kaviya S, Raja S, 12-08-23, keerthi.s@smce.edu
+017, Rahul V, 25-10-05, Male, Trichy,OTHER, 3,77.0, 9876544717, Venkatesh V, Revathi V, Mohan V, 05-07-22, rahul.v@smce.edu
+018, Harini M, 11-03-06, Female, Salem,OTHER, 2,81.0, 9876544818, Mani M, Kavitha M, Devi M, 15-08-23, harini.m@smce.edu
+019, Gokul R, 08-06-05, Male, Coimbatore,OTHER, 3,68.0, 9876544919, Rajan R, Latha R, Kumar R, 10-07-22, gokul.r@smce.edu
+020, Sangeetha L, 14-12-06, Female, Tirunelveli,OTHER, 2,85.0, 9876545020, Loganathan L, Meenakshi L, Ravi L, 01-09-23, sangeetha.l@smce.edu
+021, Aravind K, 02-02-06, Male, Erode,OTHER, 2,79.0, 9876545121, Karthick K, Bhuvana K, Mani K, 15-08-23, aravind.k@smce.edu
+022, Revathi P, 17-07-06, Female, Pondicherry,OTHER, 2,80.0, 9876545222, Prabhu P, Shanthi P, Jaya P, 20-08-23, revathi.p@smce.edu
+023, Dinesh S, 05-09-05, Male, Chennai,OTHER, 3,75.0, 9876545323, Siva S, Kamala S, Arul S, 05-07-22, dinesh.s@smce.edu
+024, Aishwarya N, 12-01-06, Female, Madurai,OTHER, 2,89.0, 9876545424, Nagaraj N, Priya N, Raja N, 15-08-23, aishwarya.n@smce.edu
+025, Pravin R, 27-11-05, Male, Trichy,OTHER, 3,72.0, 9876545525, Ramesh R, Jayanthi R, Ravi R, 10-07-22, pravin.r@smce.edu
+026, Gayathri T, 03-04-07, Female, Karaikal,OTHER, 1,84.0, 9876545626, Thangavel T, Mala T, Deepa T, 01-09-24, gayathri.t@smce.edu
+027, Saranya D, 19-08-06, Female, Coimbatore,OTHER, 2,87.0, 9876545727, Dinesh D, Nandhini D, Arul D, 15-08-23, saranya.d@smce.edu
+028, Kavin S, 06-10-05, Male, Salem,OTHER, 3,70.0, 9876545828, Selvam S, Rani S, Kumar S, 12-07-22, kavin.s@smce.edu
+029, Monisha R, 25-12-06, Female, Tirunelveli,OTHER, 2,82.0, 9876545929, Ramesh R, Kalpana R, Devi R, 20-08-23, monisha.r@smce.edu
+030, Sanjay K, 30-09-05, Male, Vellore,OTHER, 3,78.0, 9876546030, Kannan K, Latha K, Mani K, 10-07-22, sanjay.k@smce.edu

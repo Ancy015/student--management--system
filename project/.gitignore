@@ -1,0 +1,15 @@
+# Ignore Java compiled classes
+*.class
+
+# Ignore logs and temp files created by cleanup scripts
+delete_log.txt
+*.log
+
+# Optional: IDE/editor folders
+.vscode/
+.idea/
+*.iml
+
+# OS files
+Thumbs.db
+.DS_Store
