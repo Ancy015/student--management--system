@@ -449,16 +449,34 @@ public class MainFrameFixed extends JFrame {
         gbc.gridx=0; gbc.gridy=0; p.add(new JLabel("Roll Number:"), gbc);
         JTextField tf = new JTextField(); gbc.gridx=1; gbc.weightx=1.0; p.add(tf, gbc);
         JButton bSearchNow = createAccentButton("Search", new Color(3,169,244)); bSearchNow.addActionListener(e -> {
-            String r = tf.getText().trim(); if (r.isEmpty()) { JOptionPane.showMessageDialog(d, "Enter roll number", "Validation", JOptionPane.WARNING_MESSAGE); return; }
+            String r = tf.getText().trim(); if (r.isEmpty()) {
+                JLabel msg = new JLabel("Enter roll number"); msg.setForeground(theme == Theme.DARK ? DARK_TEXT : LIGHT_TEXT);
+                JOptionPane.showMessageDialog(d, msg, "Validation", JOptionPane.WARNING_MESSAGE); return; }
             List<Student> students = FileHandler.loadStudents(); Student found = null; for (Student s: students) if (s.getRollNumber().equalsIgnoreCase(r)) { found = s; break; }
-            if (found==null) { JOptionPane.showMessageDialog(d, "Student not found", "Search", JOptionPane.INFORMATION_MESSAGE); } else { JOptionPane.showMessageDialog(d, "Found: " + found.getName() + " ("+found.getDepartment()+")\nEmail: " + found.getEmail(), "Search", JOptionPane.INFORMATION_MESSAGE); }
+            if (found==null) {
+                JLabel msg = new JLabel("Student not found"); msg.setForeground(theme == Theme.DARK ? DARK_TEXT : LIGHT_TEXT);
+                JOptionPane.showMessageDialog(d, msg, "Search", JOptionPane.INFORMATION_MESSAGE);
+            } else {
+                JLabel msg = new JLabel("<html>Found: " + found.getName() + " ("+found.getDepartment()+")<br/>Email: " + found.getEmail() + "</html>");
+                msg.setForeground(theme == Theme.DARK ? DARK_TEXT : LIGHT_TEXT);
+                JOptionPane.showMessageDialog(d, msg, "Search", JOptionPane.INFORMATION_MESSAGE);
+            }
         });
         JPanel bottom = new JPanel(new FlowLayout(FlowLayout.CENTER)); bottom.add(bSearchNow);
         d.add(p, BorderLayout.CENTER); d.add(bottom, BorderLayout.SOUTH); applyThemeToDialog(d); d.setVisible(true);
     }
 
     private void openEditDialog() {
-        String roll = JOptionPane.showInputDialog(this, "Enter Roll Number to edit:"); if (roll==null || roll.trim().isEmpty()) return; roll = roll.trim();
+        // custom input dialog so we can style the label/textfield for dark mode
+        JPanel panel = new JPanel(new BorderLayout(6,6));
+        panel.setBackground(theme == Theme.DARK ? DARK_PANEL : LIGHT_PANEL);
+        JLabel lbl = new JLabel("Enter Roll Number to edit:"); lbl.setForeground(theme == Theme.DARK ? DARK_TEXT : LIGHT_TEXT);
+        JTextField input = new JTextField(); input.setBackground(theme == Theme.DARK ? DARK_PANEL : LIGHT_PANEL); input.setForeground(theme == Theme.DARK ? DARK_TEXT : LIGHT_TEXT);
+        try { input.setCaretColor(theme == Theme.DARK ? DARK_TEXT : LIGHT_TEXT); } catch (Throwable ignore) {}
+        panel.add(lbl, BorderLayout.NORTH); panel.add(input, BorderLayout.CENTER);
+        int res = JOptionPane.showConfirmDialog(this, panel, "Edit", JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
+        if (res != JOptionPane.OK_OPTION) return;
+        String roll = input.getText(); if (roll==null || roll.trim().isEmpty()) return; roll = roll.trim();
         List<Student> students = FileHandler.loadStudents(); Student target = null; for (Student s: students) if (s.getRollNumber().equalsIgnoreCase(roll)) { target = s; break; }
         if (target==null) { JOptionPane.showMessageDialog(this, "Student not found", "Edit", JOptionPane.INFORMATION_MESSAGE); return; }
         openEditDialogForStudent(target, students);
@@ -488,7 +506,15 @@ public class MainFrameFixed extends JFrame {
     }
 
     private void openDeleteDialog() {
-        String roll = JOptionPane.showInputDialog(this, "Enter Roll Number to delete:"); if (roll==null || roll.trim().isEmpty()) return; roll = roll.trim();
+        JPanel panel = new JPanel(new BorderLayout(6,6));
+        panel.setBackground(theme == Theme.DARK ? DARK_PANEL : LIGHT_PANEL);
+        JLabel lbl = new JLabel("Enter Roll Number to delete:"); lbl.setForeground(theme == Theme.DARK ? DARK_TEXT : LIGHT_TEXT);
+        JTextField input = new JTextField(); input.setBackground(theme == Theme.DARK ? DARK_PANEL : LIGHT_PANEL); input.setForeground(theme == Theme.DARK ? DARK_TEXT : LIGHT_TEXT);
+        try { input.setCaretColor(theme == Theme.DARK ? DARK_TEXT : LIGHT_TEXT); } catch (Throwable ignore) {}
+        panel.add(lbl, BorderLayout.NORTH); panel.add(input, BorderLayout.CENTER);
+        int res = JOptionPane.showConfirmDialog(this, panel, "Delete", JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
+        if (res != JOptionPane.OK_OPTION) return;
+        String roll = input.getText(); if (roll==null || roll.trim().isEmpty()) return; roll = roll.trim();
         List<Student> students = FileHandler.loadStudents(); Student target = null; for (Student s: students) if (s.getRollNumber().equalsIgnoreCase(roll)) { target = s; break; }
         if (target==null) { JOptionPane.showMessageDialog(this, "Student not found", "Delete", JOptionPane.INFORMATION_MESSAGE); return; }
         int ok = JOptionPane.showConfirmDialog(this, "Delete student " + target.getName() + "?","Confirm Delete", JOptionPane.YES_NO_OPTION);
